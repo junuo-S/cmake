@@ -186,13 +186,16 @@ function(junuo_deal_moc_files)
         return()
     endif()
     get_filename_component(Qt_bin_dir ${qmake_executable} DIRECTORY)
+    # NOTE: add_custom_command(TARGET ...) does not support DEPENDS (CMP0175).
+    # Generate the moc aggregation source as an OUTPUT so the build system can
+    # schedule it before compiling the target.
     add_custom_command(
-        TARGET ${junuo_current_package_name}
-        PRE_BUILD
+        OUTPUT ${generate_moc_file}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/moc
         COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/cmake/script/junuo_cmake_help.py moc --compile "${ARGN}" --source-dir ${CMAKE_CURRENT_SOURCE_DIR} --output-dir ${CMAKE_CURRENT_BINARY_DIR} --qt-bin-dir ${Qt_bin_dir} --output-file ${moc_file_base_name}
+        DEPENDS ${ARGN} ${PROJECT_SOURCE_DIR}/cmake/script/junuo_cmake_help.py
         COMMENT "parallel moc ing..."
-        DEPENDS ${LINES}
+        VERBATIM
     )
 endfunction(junuo_deal_moc_files)
 
