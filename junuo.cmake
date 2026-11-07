@@ -1,4 +1,4 @@
-﻿function(assign_source_group source)
+function(assign_source_group source)
     get_filename_component(source_path "${source}" PATH)
     source_group("${source_path}" FILES "${source}")
 endfunction(assign_source_group)
@@ -79,6 +79,11 @@ function(junuo_use_protobuf)
     find_package(Protobuf CONFIG REQUIRED)
     target_link_libraries(${junuo_current_package_name} PRIVATE protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
 endfunction(junuo_use_protobuf)
+
+function(junuo_use_gtest)
+    find_package(GTest CONFIG REQUIRED)
+    target_link_libraries(${junuo_current_package_name} PRIVATE GTest::gtest GTest::gtest_main)
+endfunction(junuo_use_gtest)
 
 function(junuo_sources)
     set(source_file_list)
@@ -267,3 +272,8 @@ endfunction(junuo_include_directories)
 function(junuo_compile_definitions)
     target_compile_definitions(${junuo_current_package_name} PRIVATE ${ARGN})
 endfunction(junuo_compile_definitions)
+
+function(junuo_compile_options)
+    target_compile_options(${junuo_current_package_name} PRIVATE ${ARGN})
+endfunction(junuo_compile_options)
+
