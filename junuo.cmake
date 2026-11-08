@@ -70,6 +70,11 @@ function(junuo_use_openssl)
     target_link_libraries(${junuo_current_package_name} PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 endfunction(junuo_use_openssl)
 
+function(junuo_use_minhook)
+    find_package(minhook CONFIG REQUIRED)
+    target_link_libraries(${junuo_current_package_name} PRIVATE minhook::minhook)
+endfunction(junuo_use_minhook)
+
 function(junuo_use_lz4)
     find_package(lz4 CONFIG REQUIRED)
     target_link_libraries(${junuo_current_package_name} PRIVATE lz4::lz4)
