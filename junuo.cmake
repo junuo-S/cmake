@@ -276,4 +276,3 @@ endfunction(junuo_compile_definitions)
 function(junuo_compile_options)
     target_compile_options(${junuo_current_package_name} PRIVATE ${ARGN})
 endfunction(junuo_compile_options)
-
