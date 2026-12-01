@@ -85,6 +85,11 @@ function(junuo_use_protobuf)
     target_link_libraries(${junuo_current_package_name} PRIVATE protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
 endfunction(junuo_use_protobuf)
 
+function(junuo_use_spdlog)
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(${junuo_current_package_name} PRIVATE spdlog::spdlog)
+endfunction(junuo_use_spdlog)
+
 function(junuo_use_gtest)
     find_package(GTest CONFIG REQUIRED)
     target_link_libraries(${junuo_current_package_name} PRIVATE GTest::gtest GTest::gtest_main)
