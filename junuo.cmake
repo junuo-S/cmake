@@ -87,9 +87,6 @@ endfunction(junuo_use_Qt)
 
 function(junuo_use_openssl)
     find_package(OpenSSL REQUIRED)
-    if (TARGET OpenSSL::Crypto)
-        set_target_properties(OpenSSL::Crypto PROPERTIES IMPORTED_GLOBAL TRUE)
-    endif()
     target_link_libraries(${junuo_current_package_name} PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 endfunction(junuo_use_openssl)
 
